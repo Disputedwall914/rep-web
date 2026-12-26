@@ -6,20 +6,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="Rep brings workout planning, live training, recovery, strength ranks and connected progress into one focused app.">
+  <meta name="description" content="Rep brings workout planning, live training, recovery, milestones and connected progress into one focused app.">
   <meta property="og:title" content="Rep — Every rep, with purpose.">
   <meta property="og:description" content="Plan, train, recover and progress in one focused training app for iPhone and Apple Watch.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./og.png">
-  <meta property="og:image:width" content="1672">
-  <meta property="og:image:height" content="941">
-  <meta property="og:image:alt" content="Rep. Every rep, with purpose.">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Rep — Every rep, with purpose.">
   <meta name="twitter:description" content="Plan, train, recover and progress in one focused training app for iPhone and Apple Watch.">
-  <meta name="twitter:image" content="./og.png">
-  <meta name="twitter:image:alt" content="Rep. Every rep, with purpose.">
   <title>Rep — Every rep, with purpose.</title>
+  <link rel="icon" href="rep.svg" type="image/svg+xml">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://raw.githubusercontent.com; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
   <style>
     :root {
       --bg: #000000;
@@ -888,13 +885,14 @@
     }
 
     .landing-footer-links {
+      flex-wrap: wrap;
       display: flex;
       align-items: center;
       gap: 20px;
     }
 
     .landing-footer a {
-      color: rgba(255, 255, 255, 0.55);
+      color: #bcbcc2;
       text-decoration: none;
     }
 
@@ -2079,22 +2077,22 @@
 
             <article class="landing-feature-card landing-reveal">
               <div class="landing-feature-index">
-                <span>Strength ranks</span>
+                <span>Milestones</span>
                 <span class="landing-feature-number">03</span>
               </div>
               <h3 class="landing-feature-title">Strength you can see.</h3>
               <p class="landing-feature-copy">
-                Climb nine ranks across exercises and muscle groups. Peak trophies stay earned while your active status stays honest.
+                Follow your training streak, celebrate a new personal best and revisit the workouts that got you there.
               </p>
 
               <div class="landing-rank-visual">
                 <div class="landing-rank-badge">
                   <div class="landing-rank-mark">P</div>
                   <div class="landing-rank-copy">
-                    <strong>Platinum</strong>
-                    <span>Peak milestone · permanently saved</span>
+                    <strong>Personal best</strong>
+                    <span>Best working set · today</span>
                   </div>
-                  <span class="landing-rank-status">Active</span>
+                  <span class="landing-rank-status">New</span>
                 </div>
               </div>
             </article>
@@ -2172,7 +2170,7 @@
             <article class="landing-loop-step">
               <span>04 · PROGRESS</span>
               <h3>Know what changed.</h3>
-              <p>Follow your overload, ranks, records, volume and consistency over time.</p>
+              <p>Follow your progression, milestones, records, volume and consistency over time.</p>
             </article>
           </div>
         </section>
@@ -2190,7 +2188,7 @@
 
           <div class="landing-detail-grid">
             <article class="landing-detail-card landing-reveal">
-              <div class="landing-detail-meta"><span>iPhone + Apple Watch</span><span class="landing-detail-mark"></span></div>
+              <div class="landing-detail-meta"><span>Apple Watch · Rep Pro</span><span class="landing-detail-mark"></span></div>
               <h3>Built for the actual workout.</h3>
               <p>Start sessions, edit weight and reps, log sets and control rest from your wrist—with live heart rate and stronger haptics.</p>
             </article>
@@ -2208,13 +2206,13 @@
             </article>
 
             <article class="landing-detail-card landing-reveal">
-              <div class="landing-detail-meta"><span>Apple Health + Strava</span><span class="landing-detail-mark"></span></div>
+              <div class="landing-detail-meta"><span>Apple Health</span><span class="landing-detail-mark"></span></div>
               <h3>Your training, connected.</h3>
-              <p>Save richer workouts to Apple Health and optionally sync mapped exercises, sets, weights, heart rate and calories to Strava.</p>
+              <p>Choose which data to share with Apple Health. See cardio history in Rep and save finished workouts to Health.</p>
             </article>
 
             <article class="landing-detail-card landing-reveal">
-              <div class="landing-detail-meta"><span>Live Activities</span><span class="landing-detail-mark"></span></div>
+              <div class="landing-detail-meta"><span>Live Activities · Rep Pro</span><span class="landing-detail-mark"></span></div>
               <h3>Your workout stays visible.</h3>
               <p>Follow the current exercise, set progress, rest timer and upcoming load from widgets, the Lock Screen and Dynamic Island.</p>
             </article>
@@ -2241,6 +2239,8 @@
       <footer class="landing-footer">
         <p>© 2026 Rep. Built around the work.</p>
         <div class="landing-footer-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
           <a href="#landingTop">Back to top</a>
           <a href="https://testflight.apple.com/join/juxSXXRQ" target="_blank" rel="noopener noreferrer">TestFlight</a>
         </div>
@@ -2257,7 +2257,7 @@
       <span>Open in Rep</span>
     </a>
     <div class="top-counter" id="topCounter">0 / 0</div>
-    <button class="nav-btn finish-btn" onclick="promptFinishWorkout()">
+    <button class="nav-btn finish-btn" data-action="promptFinishWorkout">
       <span class="watch-icon">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
       </span>
@@ -2270,12 +2270,12 @@
     <div class="big-timer" id="restTimerDisplay">0:00</div>
     <div class="total-elapsed" id="totalElapsedDisplay">0:00</div>
     <div class="timer-controls">
-      <button class="timer-adjust-btn" onclick="adjustRestTimer(15)">
+      <button class="timer-adjust-btn" data-action="adjustRestTimer" data-seconds="15">
         <svg viewBox="0 0 36 36" style="transform: scaleX(-1)"><path d="M18 4 A 14 14 0 1 0 32 18" stroke-dasharray="80" stroke-linecap="round"/></svg>
         <span>+15</span>
       </button>
-      <button class="skip-btn" onclick="skipRestTimer()">Skip</button>
-      <button class="timer-adjust-btn" onclick="adjustRestTimer(-15)">
+      <button class="skip-btn" data-action="skipRestTimer">Skip</button>
+      <button class="timer-adjust-btn" data-action="adjustRestTimer" data-seconds="-15">
         <svg viewBox="0 0 36 36"><path d="M18 4 A 14 14 0 1 0 32 18" stroke-dasharray="80" stroke-linecap="round"/></svg>
         <span>-15</span>
       </button>
@@ -2289,7 +2289,7 @@
     </div>
     <div class="sheet-content" id="sheetContent">
       <div id="exercisesContainer"></div>
-      
+
       <!-- Pull-to-add Exercise Indicator: Shown ONLY while scrolling/pulling down -->
       <div class="pull-indicator-wrap" id="pullIndicatorWrap">
         <svg class="pull-circle-svg" viewBox="0 0 36 36">
@@ -2299,7 +2299,7 @@
         <span id="pullIndicatorText">Pull to add exercise</span>
       </div>
 
-      <button class="add-exercise-main-btn" onclick="openExerciseLibrary()">
+      <button class="add-exercise-main-btn" data-action="openExerciseLibrary">
         <span>＋ Add Exercise from Rep Library</span>
       </button>
     </div>
@@ -2310,19 +2310,19 @@
     <div class="confirm-card" style="max-width: 340px;">
       <h3 class="confirm-title" style="margin-bottom: 4px;">Rest Duration</h3>
       <p class="confirm-msg" id="restPickerExerciseTitle" style="margin-bottom: 16px;">Set rest countdown target</p>
-      
+
       <div class="rest-presets-grid" id="restPresetsGrid">
-        <button class="rest-preset-btn" onclick="selectRestTarget(30)">30s</button>
-        <button class="rest-preset-btn" onclick="selectRestTarget(60)">1m</button>
-        <button class="rest-preset-btn" onclick="selectRestTarget(90)">1m 30s</button>
-        <button class="rest-preset-btn" onclick="selectRestTarget(120)">2m</button>
-        <button class="rest-preset-btn" onclick="selectRestTarget(150)">2m 30s</button>
-        <button class="rest-preset-btn" onclick="selectRestTarget(180)">3m</button>
-        <button class="rest-preset-btn" onclick="selectRestTarget(240)">4m</button>
-        <button class="rest-preset-btn" onclick="selectRestTarget(300)">5m</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="30">30s</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="60">1m</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="90">1m 30s</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="120">2m</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="150">2m 30s</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="180">3m</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="240">4m</button>
+        <button class="rest-preset-btn" data-action="selectRestTarget" data-seconds="300">5m</button>
       </div>
 
-      <button class="btn-cancel-confirm" style="margin-top: 16px;" onclick="closeRestPicker()">Cancel</button>
+      <button class="btn-cancel-confirm" style="margin-top: 16px;" data-action="closeRestPicker">Cancel</button>
     </div>
   </div>
 
@@ -2331,22 +2331,22 @@
     <div class="library-card">
       <div class="library-header">
         <h3 class="library-title">Add Exercise</h3>
-        <button class="comp-action-btn" onclick="closeExerciseLibrary()">✕</button>
+        <button class="comp-action-btn" data-action="closeExerciseLibrary" aria-label="Close">✕</button>
       </div>
 
       <div class="library-search-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="librarySearchInput" placeholder="Search Rep exercise library..." oninput="filterLibraryExercises(this.value)">
+        <input type="text" id="librarySearchInput" placeholder="Search Rep exercise library..." maxlength="200">
       </div>
 
       <div class="library-categories">
-        <button class="lib-cat-pill active" onclick="selectLibraryCategory('all', this)">All</button>
-        <button class="lib-cat-pill" onclick="selectLibraryCategory('chest', this)">Chest</button>
-        <button class="lib-cat-pill" onclick="selectLibraryCategory('back', this)">Back</button>
-        <button class="lib-cat-pill" onclick="selectLibraryCategory('legs', this)">Legs</button>
-        <button class="lib-cat-pill" onclick="selectLibraryCategory('shoulders', this)">Shoulders</button>
-        <button class="lib-cat-pill" onclick="selectLibraryCategory('arms', this)">Arms</button>
-        <button class="lib-cat-pill" onclick="selectLibraryCategory('core', this)">Core</button>
+        <button class="lib-cat-pill active" data-category="all">All</button>
+        <button class="lib-cat-pill" data-category="chest">Chest</button>
+        <button class="lib-cat-pill" data-category="back">Back</button>
+        <button class="lib-cat-pill" data-category="legs">Legs</button>
+        <button class="lib-cat-pill" data-category="shoulders">Shoulders</button>
+        <button class="lib-cat-pill" data-category="arms">Arms</button>
+        <button class="lib-cat-pill" data-category="core">Core</button>
       </div>
 
       <div class="library-list" id="libraryList">
@@ -2361,8 +2361,8 @@
       <h3 class="confirm-title">Finish Workout?</h3>
       <p class="confirm-msg">This will complete your session and generate your workout breakdown.</p>
       <div class="confirm-actions">
-        <button class="btn-finish-confirm" onclick="confirmFinishWorkout()">Finish Workout</button>
-        <button class="btn-cancel-confirm" onclick="closeConfirmDialog()">Cancel</button>
+        <button class="btn-finish-confirm" data-action="confirmFinishWorkout">Finish Workout</button>
+        <button class="btn-cancel-confirm" data-action="closeConfirmDialog">Cancel</button>
       </div>
     </div>
   </div>
@@ -2370,10 +2370,10 @@
   <!-- FULLSCREEN WORKOUT COMPLETION SCREEN -->
   <div class="completion-screen" id="completionScreen">
     <div class="completion-top-bar">
-      <button class="comp-action-btn" onclick="exportWorkoutOnly()">
+      <button class="comp-action-btn" data-action="exportWorkoutOnly">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
       </button>
-      <button class="comp-action-btn" onclick="redirectToBlankPage()">✕</button>
+      <button class="comp-action-btn" data-action="redirectToBlankPage">✕</button>
     </div>
 
     <div class="completion-laurel">
@@ -2402,16 +2402,16 @@
     <!-- Body Anatomy Heatmap (Official Wger SVGs) -->
     <div class="anatomy-container" id="anatomyContainer">
       <div class="anatomy-figure">
-        <img class="anatomy-base" src="https://raw.githubusercontent.com/wger-project/wger/master/wger/core/static/images/muscles/muscular_system_front.svg" alt="Front Anatomy">
+        <img class="anatomy-base" data-src="https://raw.githubusercontent.com/wger-project/wger/master/wger/core/static/images/muscles/muscular_system_front.svg" alt="Front Anatomy">
         <div id="frontMuscleLayers"></div>
       </div>
       <div class="anatomy-figure">
-        <img class="anatomy-base" src="https://raw.githubusercontent.com/wger-project/wger/master/wger/core/static/images/muscles/muscular_system_back.svg" alt="Back Anatomy">
+        <img class="anatomy-base" data-src="https://raw.githubusercontent.com/wger-project/wger/master/wger/core/static/images/muscles/muscular_system_back.svg" alt="Back Anatomy">
         <div id="backMuscleLayers"></div>
       </div>
     </div>
 
-    <button class="completion-bottom-btn" onclick="redirectToBlankPage()">
+    <button class="completion-bottom-btn" data-action="redirectToBlankPage">
       Continue
     </button>
   </div>
@@ -2421,816 +2421,6 @@
     <span id="toastMsg">Exported!</span>
   </div>
 
-  <script>
-    // State
-    let splitData = null;
-    let workoutStartTime = Date.now();
-    let workoutTimerInterval = null;
-    let restTimeRemaining = 0;
-    let restTimerInterval = null;
-    let totalCompletedSets = 0;
-    let totalPlannedSets = 0;
-    let activeRestExerciseIndex = null;
-
-    // Rep Exercise Library Cache
-    let repCatalog = [];
-    let selectedCategory = 'all';
-
-    // Sheet touch physics
-    const sheet = document.getElementById('bottomSheet');
-    const dragHandle = document.getElementById('dragHandle');
-    const sheetContent = document.getElementById('sheetContent');
-    const pullWrap = document.getElementById('pullIndicatorWrap');
-    const pullCircle = document.getElementById('pullCircleFill');
-    const pullText = document.getElementById('pullIndicatorText');
-
-    let startY = 0;
-    let currentY = 0;
-    let initialTop = 0;
-    let isDragging = false;
-    let sheetState = 'half'; // 'half' (315px) or 'expanded' (52px)
-
-    // Pull down to add exercise state
-    let pullStartY = 0;
-    let isPullingBottom = false;
-    let landingAnimationsReady = false;
-
-    function formatRestDuration(seconds) {
-      if (seconds < 60) return `${seconds}s`;
-      const m = Math.floor(seconds / 60);
-      const s = seconds % 60;
-      return s > 0 ? `${m}m ${s}s` : `${m}m`;
-    }
-
-    function exampleWorkoutPayload() {
-      return {
-        n: 'Push Day',
-        u: 'kg',
-        e: [
-          {
-            n: 'Barbell Bench Press',
-            e: 'Barbell',
-            r: 120,
-            t: [
-              { r: 12, w: 40, k: 'warmup' },
-              { r: 8, w: 80, k: 'working' },
-              { r: 8, w: 80, k: 'working' },
-              { r: 8, w: 80, k: 'working' }
-            ]
-          },
-          {
-            n: 'Incline Dumbbell Press',
-            e: 'Dumbbell',
-            r: 90,
-            t: [
-              { r: 10, w: 26, k: 'working' },
-              { r: 10, w: 26, k: 'working' },
-              { r: 10, w: 26, k: 'working' }
-            ]
-          },
-          {
-            n: 'Cable Lateral Raise',
-            e: 'Cable',
-            r: 75,
-            t: [
-              { r: 12, w: 7.5, k: 'working' },
-              { r: 12, w: 7.5, k: 'working' },
-              { r: 12, w: 7.5, k: 'working' }
-            ]
-          }
-        ]
-      };
-    }
-
-    function encodeWorkoutPayload(payload) {
-      const json = JSON.stringify(payload);
-      return btoa(unescape(encodeURIComponent(json)))
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_')
-        .replace(/=+$/g, '');
-    }
-
-    function initSplit() {
-      loadRepExerciseCatalog();
-
-      const urlParams = new URLSearchParams(window.location.search);
-      let rawData = null;
-      let isExampleWorkout = false;
-
-      if (window.location.hash.includes('data=')) {
-        rawData = window.location.hash.split('data=')[1];
-      } else if (urlParams.get('example') === '1') {
-        rawData = encodeWorkoutPayload(exampleWorkoutPayload());
-        isExampleWorkout = true;
-      } else {
-        rawData = urlParams.get('data');
-      }
-
-      if (!rawData) {
-        showBlankLandingPage();
-        return;
-      }
-
-      try {
-        let base64 = rawData.replace(/-/g, '+').replace(/_/g, '/');
-        while (base64.length % 4) base64 += '=';
-        const jsonStr = decodeURIComponent(escape(atob(base64)));
-        const rawObj = JSON.parse(jsonStr);
-        
-        splitData = {
-          name: rawObj.n || rawObj.name || 'Workout',
-          weightUnit: rawObj.u || rawObj.weightUnit || 'kg',
-          exercises: (rawObj.e || rawObj.exercises || []).map(ex => ({
-            name: ex.n || ex.name || 'Exercise',
-            equipment: ex.e || ex.equipment || '',
-            restSeconds: ex.r !== undefined ? ex.r : ex.restSeconds || 120,
-            sets: (ex.t || ex.sets || []).map(s => ({
-              reps: s.r !== undefined ? s.r : s.reps || 10,
-              weight: s.w !== undefined ? s.w : s.weight || 0,
-              kind: s.k || s.kind || 'working',
-              completed: false
-            }))
-          }))
-        };
-
-        const appDeepLink = `de.julian.rep://split/import?data=${rawData}`;
-        const downloadBtn = document.getElementById('downloadAppBtn');
-        if (downloadBtn) {
-          downloadBtn.href = appDeepLink;
-          downloadBtn.innerHTML = `
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.66-1.06 1.73-.93 2.76 1.01.08 2.02-.51 2.64-1.26z"/>
-            </svg>
-            <span>Open in Rep</span>
-          `;
-        }
-
-        // Auto prompt to open in native Rep app on iOS
-        if (!isExampleWorkout && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-          setTimeout(() => {
-            window.location.href = appDeepLink;
-          }, 350);
-        }
-        
-        renderExercises();
-        startWorkoutClock();
-      } catch (e) {
-        console.error('Invalid split payload:', e);
-        showBlankLandingPage();
-      }
-    }
-
-    function setupLandingAnimations() {
-      if (landingAnimationsReady) return;
-      landingAnimationsReady = true;
-
-      const landing = document.getElementById('blankLandingPage');
-      const reveals = landing.querySelectorAll('.landing-reveal');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        reveals.forEach(element => element.classList.add('is-visible'));
-        return;
-      }
-
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, {
-        root: landing,
-        threshold: 0.12,
-        rootMargin: '0px 0px -6% 0px'
-      });
-
-      reveals.forEach(element => observer.observe(element));
-    }
-
-    function showBlankLandingPage() {
-      const landing = document.getElementById('blankLandingPage');
-      landing.style.display = 'flex';
-      landing.scrollTop = 0;
-      document.getElementById('topNav').style.display = 'none';
-      document.getElementById('timerArea').style.display = 'none';
-      document.getElementById('bottomSheet').style.display = 'none';
-      document.getElementById('completionScreen').classList.remove('open');
-      requestAnimationFrame(setupLandingAnimations);
-    }
-
-    function renderExercises() {
-      const container = document.getElementById('exercisesContainer');
-      let html = '';
-      totalPlannedSets = 0;
-      totalCompletedSets = 0;
-
-      splitData.exercises.forEach((ex, exIdx) => {
-        totalPlannedSets += ex.sets.length;
-        const restStr = formatRestDuration(ex.restSeconds);
-
-        let setsHtml = '';
-        ex.sets.forEach((set, sIdx) => {
-          if (set.completed) totalCompletedSets++;
-          const isDone = set.completed;
-          const kind = set.kind || 'working';
-
-          let kindBadgeText = 'W';
-          if (kind === 'warmup') kindBadgeText = '🔥 Warmup';
-          else if (kind === 'drop') kindBadgeText = '💧 Drop';
-          else if (kind === 'failure') kindBadgeText = '⚡ Failure';
-          else kindBadgeText = `${sIdx + 1}`;
-
-          setsHtml += `
-            <div class="set-row ${isDone ? '' : 'active'}" id="set-row-${exIdx}-${sIdx}">
-              <div class="set-inputs-left">
-                <div class="input-val-group">
-                  <input type="number" class="input-number" value="${set.weight}" onchange="updateSetWeight(${exIdx}, ${sIdx}, this.value)" inputmode="decimal">
-                  <span class="input-label">${splitData.weightUnit}</span>
-                </div>
-                <div class="input-val-group">
-                  <input type="number" class="input-number" value="${set.reps}" onchange="updateSetReps(${exIdx}, ${sIdx}, this.value)" inputmode="numeric">
-                  <span class="input-label">reps</span>
-                </div>
-              </div>
-              <div class="set-actions-right">
-                <button class="set-type-badge ${kind}" onclick="cycleSetKind(${exIdx}, ${sIdx})">
-                  ${kindBadgeText}
-                </button>
-                <button class="checkbox-btn ${isDone ? 'checked' : ''}" onclick="toggleSetComplete(${exIdx}, ${sIdx})">
-                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </button>
-              </div>
-            </div>
-          `;
-        });
-
-        html += `
-          <div class="exercise-block">
-            <div class="exercise-title-row">
-              <div class="exercise-name-wrap">
-                <span class="status-dot"></span>
-                <h3 class="exercise-title">${ex.name}</h3>
-              </div>
-              <button class="exercise-menu-btn" onclick="removeExercise(${exIdx})">✕</button>
-            </div>
-            <div class="exercise-meta-row">
-              <span>${ex.equipment || 'Exercise'}</span>
-              <button class="rest-target-badge" onclick="openRestPicker(${exIdx})">⏱ ${restStr}</button>
-            </div>
-            <div class="sets-container" id="sets-list-${exIdx}">
-              ${setsHtml}
-            </div>
-            <button class="add-set-btn" onclick="addSet(${exIdx})">
-              <span>+ Add Set</span>
-            </button>
-          </div>
-        `;
-      });
-
-      container.innerHTML = html;
-      updateTopCounter();
-    }
-
-    // Set Types: working -> warmup -> drop -> failure
-    function cycleSetKind(exIdx, sIdx) {
-      const set = splitData.exercises[exIdx].sets[sIdx];
-      const order = ['working', 'warmup', 'drop', 'failure'];
-      const nextIndex = (order.indexOf(set.kind || 'working') + 1) % order.length;
-      set.kind = order[nextIndex];
-      if (navigator.vibrate) navigator.vibrate(20);
-      renderExercises();
-    }
-
-    function toggleSetComplete(exIdx, sIdx) {
-      const set = splitData.exercises[exIdx].sets[sIdx];
-      set.completed = !set.completed;
-
-      if (navigator.vibrate) navigator.vibrate(40);
-
-      if (set.completed) {
-        startRestTimer(splitData.exercises[exIdx].restSeconds || 120);
-        snapSheet('half');
-      }
-
-      renderExercises();
-    }
-
-    function updateSetWeight(exIdx, sIdx, val) {
-      splitData.exercises[exIdx].sets[sIdx].weight = parseFloat(val) || 0;
-    }
-
-    function updateSetReps(exIdx, sIdx, val) {
-      splitData.exercises[exIdx].sets[sIdx].reps = parseInt(val, 10) || 0;
-    }
-
-    function addSet(exIdx) {
-      const sets = splitData.exercises[exIdx].sets;
-      const lastSet = sets[sets.length - 1] || { reps: 10, weight: 20, kind: 'working' };
-      sets.push({
-        reps: lastSet.reps,
-        weight: lastSet.weight,
-        kind: lastSet.kind || 'working',
-        completed: false
-      });
-      renderExercises();
-    }
-
-    function removeExercise(exIdx) {
-      if (confirm(`Remove ${splitData.exercises[exIdx].name}?`)) {
-        splitData.exercises.splice(exIdx, 1);
-        renderExercises();
-      }
-    }
-
-    function updateTopCounter() {
-      document.getElementById('topCounter').innerText = `${totalCompletedSets} / ${totalPlannedSets}`;
-    }
-
-    // Rest Target Picker
-    function openRestPicker(exIdx) {
-      activeRestExerciseIndex = exIdx;
-      const ex = splitData.exercises[exIdx];
-      document.getElementById('restPickerExerciseTitle').innerText = `${ex.name} — Current: ${formatRestDuration(ex.restSeconds)}`;
-      
-      const buttons = document.querySelectorAll('.rest-preset-btn');
-      buttons.forEach(btn => {
-        const text = btn.innerText.trim();
-        const durationSec = parsePresetDuration(text);
-        if (durationSec === ex.restSeconds) {
-          btn.classList.add('active-target');
-        } else {
-          btn.classList.remove('active-target');
-        }
-      });
-
-      document.getElementById('restPickerModal').classList.add('open');
-    }
-
-    function parsePresetDuration(str) {
-      if (str === '30s') return 30;
-      if (str === '1m') return 60;
-      if (str === '1m 30s') return 90;
-      if (str === '2m') return 120;
-      if (str === '2m 30s') return 150;
-      if (str === '3m') return 180;
-      if (str === '4m') return 240;
-      if (str === '5m') return 300;
-      return 120;
-    }
-
-    function selectRestTarget(seconds) {
-      if (activeRestExerciseIndex !== null && splitData.exercises[activeRestExerciseIndex]) {
-        splitData.exercises[activeRestExerciseIndex].restSeconds = seconds;
-        showToast(`Rest target updated to ${formatRestDuration(seconds)}`);
-      }
-      closeRestPicker();
-      renderExercises();
-    }
-
-    function closeRestPicker() {
-      document.getElementById('restPickerModal').classList.remove('open');
-      activeRestExerciseIndex = null;
-    }
-
-    // Workout Clock
-    function startWorkoutClock() {
-      if (workoutTimerInterval) clearInterval(workoutTimerInterval);
-      workoutTimerInterval = setInterval(() => {
-        const elapsedSec = Math.floor((Date.now() - workoutStartTime) / 1000);
-        const mins = Math.floor(elapsedSec / 60);
-        const secs = elapsedSec % 60;
-        document.getElementById('totalElapsedDisplay').innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
-      }, 1000);
-    }
-
-    // Rest Timer
-    function startRestTimer(seconds) {
-      restTimeRemaining = seconds;
-      if (restTimerInterval) clearInterval(restTimerInterval);
-      updateRestTimerDisplay();
-
-      restTimerInterval = setInterval(() => {
-        restTimeRemaining--;
-        if (restTimeRemaining <= 0) {
-          clearInterval(restTimerInterval);
-          restTimeRemaining = 0;
-          if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-        }
-        updateRestTimerDisplay();
-      }, 1000);
-    }
-
-    function updateRestTimerDisplay() {
-      const mins = Math.floor(restTimeRemaining / 60);
-      const secs = restTimeRemaining % 60;
-      document.getElementById('restTimerDisplay').innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
-    }
-
-    function adjustRestTimer(delta) {
-      restTimeRemaining = Math.max(0, restTimeRemaining + delta);
-      updateRestTimerDisplay();
-      if (navigator.vibrate) navigator.vibrate(20);
-    }
-
-    function skipRestTimer() {
-      restTimeRemaining = 0;
-      if (restTimerInterval) clearInterval(restTimerInterval);
-      updateRestTimerDisplay();
-      if (navigator.vibrate) navigator.vibrate(20);
-    }
-
-    // Sheet Touch Dragging Clamped strictly: No dragging all the way down
-    dragHandle.addEventListener('touchstart', (e) => {
-      startY = e.touches[0].clientY;
-      initialTop = sheet.getBoundingClientRect().top;
-      isDragging = true;
-      sheet.style.transition = 'none';
-    }, { passive: true });
-
-    window.addEventListener('touchmove', (e) => {
-      if (!isDragging) return;
-      currentY = e.touches[0].clientY;
-      const deltaY = currentY - startY;
-      let newTop = initialTop + deltaY;
-      const minTop = 52;
-      const maxTop = 315; // Clamped at half height
-      if (newTop < minTop) newTop = minTop;
-      if (newTop > maxTop) newTop = maxTop;
-      sheet.style.top = `${newTop}px`;
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => {
-      if (!isDragging) return;
-      isDragging = false;
-      sheet.style.transition = 'top 0.32s cubic-bezier(0.18, 0.89, 0.32, 1)';
-      
-      const currentTop = sheet.getBoundingClientRect().top;
-      if (currentTop < 185) {
-        snapSheet('expanded');
-      } else {
-        snapSheet('half');
-      }
-    });
-
-    function snapSheet(state) {
-      sheetState = state;
-      sheet.className = `sheet ${state}`;
-      sheet.style.top = '';
-    }
-
-    // Pull bottom overscroll to add exercise (Visible ONLY while actively pulling)
-    sheetContent.addEventListener('touchstart', (e) => {
-      const atBottom = (sheetContent.scrollHeight - sheetContent.scrollTop - sheetContent.clientHeight) < 8;
-      if (atBottom) {
-        pullStartY = e.touches[0].clientY;
-        isPullingBottom = true;
-      }
-    }, { passive: true });
-
-    sheetContent.addEventListener('touchmove', (e) => {
-      if (!isPullingBottom) return;
-      const currentTouchY = e.touches[0].clientY;
-      const pullDelta = pullStartY - currentTouchY;
-      if (pullDelta > 6) {
-        pullWrap.classList.add('active');
-        const progress = Math.min(100, (pullDelta / 85) * 100);
-        pullCircle.style.strokeDashoffset = 100 - progress;
-        if (progress >= 100) {
-          pullText.innerText = "Release to add exercise!";
-        } else {
-          pullText.innerText = "Pull to add exercise";
-        }
-      } else {
-        pullWrap.classList.remove('active');
-      }
-    }, { passive: true });
-
-    sheetContent.addEventListener('touchend', (e) => {
-      if (!isPullingBottom) return;
-      isPullingBottom = false;
-      const offset = parseFloat(pullCircle.style.strokeDashoffset || '100');
-      pullCircle.style.strokeDashoffset = 100;
-      pullWrap.classList.remove('active');
-      
-      if (offset <= 5) {
-        if (navigator.vibrate) navigator.vibrate(50);
-        openExerciseLibrary();
-      }
-    });
-
-    // REP EXERCISE LIBRARY (GitHub free-exercise-db + Curated List)
-    const curatedFallbackExercises = [
-      { name: "Barbell Bench Press", category: "chest", equipment: "Barbell", primaryMuscles: ["chest"], secondaryMuscles: ["deltoids", "triceps"] },
-      { name: "Incline Dumbbell Press", category: "chest", equipment: "Dumbbell", primaryMuscles: ["chest"], secondaryMuscles: ["deltoids", "triceps"] },
-      { name: "Cable Chest Fly", category: "chest", equipment: "Cable", primaryMuscles: ["chest"], secondaryMuscles: [] },
-      { name: "Wide-Grip Lat Pulldown", category: "back", equipment: "Cable", primaryMuscles: ["lats"], secondaryMuscles: ["biceps", "trapezius"] },
-      { name: "Barbell Bent-Over Row", category: "back", equipment: "Barbell", primaryMuscles: ["lats"], secondaryMuscles: ["middle back", "biceps"] },
-      { name: "Pull-Up", category: "back", equipment: "Bodyweight", primaryMuscles: ["lats"], secondaryMuscles: ["biceps"] },
-      { name: "Barbell Squat", category: "legs", equipment: "Barbell", primaryMuscles: ["quadriceps"], secondaryMuscles: ["glutes", "calves"] },
-      { name: "Romanian Deadlift", category: "legs", equipment: "Barbell", primaryMuscles: ["hamstrings"], secondaryMuscles: ["glutes", "lower back"] },
-      { name: "Leg Extension", category: "legs", equipment: "Machine", primaryMuscles: ["quadriceps"], secondaryMuscles: [] },
-      { name: "Lying Leg Curl", category: "legs", equipment: "Machine", primaryMuscles: ["hamstrings"], secondaryMuscles: ["calves"] },
-      { name: "Overhead Barbell Press", category: "shoulders", equipment: "Barbell", primaryMuscles: ["deltoids"], secondaryMuscles: ["triceps"] },
-      { name: "Dumbbell Lateral Raise", category: "shoulders", equipment: "Dumbbell", primaryMuscles: ["deltoids"], secondaryMuscles: [] },
-      { name: "Dumbbell Bicep Curl", category: "arms", equipment: "Dumbbell", primaryMuscles: ["biceps"], secondaryMuscles: ["forearms"] },
-      { name: "Tricep Rope Pushdown", category: "arms", equipment: "Cable", primaryMuscles: ["triceps"], secondaryMuscles: [] },
-      { name: "Hanging Leg Raise", category: "core", equipment: "Bodyweight", primaryMuscles: ["abdominals"], secondaryMuscles: ["obliques"] },
-      { name: "Cable Woodchopper", category: "core", equipment: "Cable", primaryMuscles: ["abdominals"], secondaryMuscles: ["obliques"] }
-    ];
-
-    async function loadRepExerciseCatalog() {
-      try {
-        const res = await fetch("https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json");
-        if (res.ok) {
-          const list = await res.json();
-          repCatalog = list.map(item => ({
-            name: item.name,
-            category: item.category || 'other',
-            equipment: item.equipment || 'Other',
-            primaryMuscles: item.primaryMuscles || [],
-            secondaryMuscles: item.secondaryMuscles || []
-          }));
-        } else {
-          repCatalog = curatedFallbackExercises;
-        }
-      } catch (err) {
-        repCatalog = curatedFallbackExercises;
-      }
-    }
-
-    function openExerciseLibrary() {
-      document.getElementById('libraryModal').classList.add('open');
-      filterLibraryExercises('');
-    }
-
-    function closeExerciseLibrary() {
-      document.getElementById('libraryModal').classList.remove('open');
-    }
-
-    function selectLibraryCategory(cat, btn) {
-      selectedCategory = cat;
-      document.querySelectorAll('.lib-cat-pill').forEach(el => el.classList.remove('active'));
-      btn.classList.add('active');
-      filterLibraryExercises(document.getElementById('librarySearchInput').value);
-    }
-
-    function filterLibraryExercises(query) {
-      const listEl = document.getElementById('libraryList');
-      const q = query.toLowerCase().trim();
-      const catalog = repCatalog.length > 0 ? repCatalog : curatedFallbackExercises;
-
-      const filtered = catalog.filter(ex => {
-        const matchesQuery = !q || ex.name.toLowerCase().includes(q) || (ex.equipment && ex.equipment.toLowerCase().includes(q));
-        const matchesCat = selectedCategory === 'all' || 
-          ex.category.toLowerCase().includes(selectedCategory) ||
-          ex.primaryMuscles.some(m => m.toLowerCase().includes(selectedCategory));
-        return matchesQuery && matchesCat;
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div style="text-align:center; padding: 30px 10px; color:#8e8e93;">
-            <p style="margin-bottom:12px;">No exercises found matching "${query}".</p>
-            <button class="add-set-btn" onclick="addCustomExercise('${query}')">＋ Add as Custom Exercise</button>
-          </div>
-        `;
-        return;
-      }
-
-      let html = '';
-      filtered.slice(0, 50).forEach(ex => {
-        const escapedName = ex.name.replace(/'/g, "\\'");
-        html += `
-          <div class="lib-exercise-item" onclick="insertExerciseIntoWorkout('${escapedName}', '${ex.equipment || 'Exercise'}')">
-            <div>
-              <div class="lib-item-name">${ex.name}</div>
-              <div class="lib-item-meta">${ex.equipment || 'Exercise'} · ${ex.primaryMuscles.join(', ') || ex.category}</div>
-            </div>
-            <span class="lib-add-icon">＋</span>
-          </div>
-        `;
-      });
-
-      listEl.innerHTML = html;
-    }
-
-    function insertExerciseIntoWorkout(name, equipment) {
-      splitData.exercises.push({
-        name: name,
-        equipment: equipment,
-        restSeconds: 120,
-        sets: [
-          { reps: 12, weight: 20, kind: 'warmup', completed: false },
-          { reps: 10, weight: 30, kind: 'working', completed: false },
-          { reps: 10, weight: 30, kind: 'working', completed: false }
-        ]
-      });
-
-      closeExerciseLibrary();
-      renderExercises();
-      showToast(`Added ${name}!`);
-    }
-
-    function addCustomExercise(name) {
-      const exName = name || prompt("Enter exercise name:") || "Custom Exercise";
-      insertExerciseIntoWorkout(exName, "Custom");
-    }
-
-    // Finish Confirmation Dialog
-    function promptFinishWorkout() {
-      document.getElementById('confirmDialog').classList.add('open');
-    }
-
-    function closeConfirmDialog() {
-      document.getElementById('confirmDialog').classList.remove('open');
-    }
-
-    function confirmFinishWorkout() {
-      closeConfirmDialog();
-      finishWorkout();
-    }
-
-    // Fullscreen Completion & Heatmap (Official Wger SVGs)
-    function finishWorkout() {
-      if (workoutTimerInterval) clearInterval(workoutTimerInterval);
-      if (restTimerInterval) clearInterval(restTimerInterval);
-
-      const elapsedSec = Math.floor((Date.now() - workoutStartTime) / 1000);
-      const mins = Math.max(1, Math.floor(elapsedSec / 60));
-      
-      let totalVol = 0;
-      splitData.exercises.forEach(ex => {
-        ex.sets.forEach(s => {
-          if (s.completed) totalVol += (s.weight * s.reps);
-        });
-      });
-
-      document.getElementById('compSetsHighlight').innerText = `${totalCompletedSets} sets`;
-      document.getElementById('compVolumeHighlight').innerText = `${totalVol.toLocaleString()} ${splitData.weightUnit}`;
-      document.getElementById('compTimeHighlight').innerText = `${mins} min`;
-      document.getElementById('compPillSets').innerText = `${totalCompletedSets} sets`;
-      
-      renderAnatomyHeatmap();
-      document.getElementById('completionScreen').classList.add('open');
-    }
-
-    function renderAnatomyHeatmap() {
-      const frontEl = document.getElementById('frontMuscleLayers');
-      const backEl = document.getElementById('backMuscleLayers');
-      const root = "https://raw.githubusercontent.com/wger-project/wger/master/wger/core/static/images/muscles";
-
-      const muscleIDs = [];
-      const text = splitData.exercises.map(e => e.name.toLowerCase()).join(' ');
-
-      if (text.includes('bench') || text.includes('chest') || text.includes('push') || text.includes('fly') || text.includes('dip')) {
-        muscleIDs.push({ id: 4, isPrimary: true }); // Chest
-        muscleIDs.push({ id: 2, isPrimary: false }); // Deltoids
-        muscleIDs.push({ id: 5, isPrimary: false }); // Triceps
-      }
-      if (text.includes('bicep') || text.includes('curl')) {
-        muscleIDs.push({ id: 1, isPrimary: true }); // Biceps
-        muscleIDs.push({ id: 13, isPrimary: false }); // Forearms
-      }
-      if (text.includes('lat') || text.includes('pull') || text.includes('row') || text.includes('chin')) {
-        muscleIDs.push({ id: 12, isPrimary: true }); // Lats
-        muscleIDs.push({ id: 9, isPrimary: false }); // Traps
-      }
-      if (text.includes('squat') || text.includes('leg') || text.includes('quad') || text.includes('extension')) {
-        muscleIDs.push({ id: 10, isPrimary: true }); // Quads
-        muscleIDs.push({ id: 8, isPrimary: true }); // Glutes
-        muscleIDs.push({ id: 7, isPrimary: false }); // Calves
-      }
-      if (text.includes('hamstring') || text.includes('deadlift') || text.includes('rdl')) {
-        muscleIDs.push({ id: 11, isPrimary: true }); // Hamstrings
-        muscleIDs.push({ id: 8, isPrimary: false }); // Glutes
-      }
-      if (text.includes('shoulder') || text.includes('overhead') || text.includes('lateral') || text.includes('raise')) {
-        muscleIDs.push({ id: 2, isPrimary: true }); // Deltoids
-        muscleIDs.push({ id: 5, isPrimary: false }); // Triceps
-      }
-      if (text.includes('abs') || text.includes('crunch') || text.includes('core')) {
-        muscleIDs.push({ id: 6, isPrimary: true }); // Abs
-        muscleIDs.push({ id: 14, isPrimary: false }); // Obliques
-      }
-
-      // Default fallback if no specific keywords matched
-      if (muscleIDs.length === 0) {
-        muscleIDs.push({ id: 4, isPrimary: true });
-        muscleIDs.push({ id: 10, isPrimary: true });
-        muscleIDs.push({ id: 12, isPrimary: true });
-        muscleIDs.push({ id: 8, isPrimary: true });
-      }
-
-      const frontIDs = [1, 2, 3, 4, 6, 10, 13, 14];
-      const backIDs = [5, 7, 8, 9, 11, 12, 15];
-
-      let frontHtml = '';
-      let backHtml = '';
-
-      const seen = new Set();
-      const uniqueMuscles = [];
-      muscleIDs.forEach(m => {
-        if (!seen.has(m.id)) {
-          seen.add(m.id);
-          uniqueMuscles.push(m);
-        }
-      });
-
-      uniqueMuscles.forEach(m => {
-        const folder = m.isPrimary ? 'main' : 'secondary';
-        const roleClass = m.isPrimary ? 'primary' : 'secondary';
-        const imgUrl = `${root}/${folder}/muscle-${m.id}.svg`;
-        
-        if (frontIDs.includes(m.id)) {
-          frontHtml += `<img class="anatomy-layer ${roleClass}" src="${imgUrl}" alt="Muscle ${m.id}">`;
-        }
-        if (backIDs.includes(m.id)) {
-          backHtml += `<img class="anatomy-layer ${roleClass}" src="${imgUrl}" alt="Muscle ${m.id}">`;
-        }
-      });
-
-      frontEl.innerHTML = frontHtml;
-      backEl.innerHTML = backHtml;
-    }
-
-    function buildWorkoutPlainText() {
-      const dateStr = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-      const elapsedSec = Math.floor((Date.now() - workoutStartTime) / 1000);
-      const mins = Math.max(1, Math.floor(elapsedSec / 60));
-      
-      let totalVol = 0;
-      splitData.exercises.forEach(ex => {
-        ex.sets.forEach(s => {
-          if (s.completed) totalVol += (s.weight * s.reps);
-        });
-      });
-
-      let text = `🏋️ ${splitData.name}\n`;
-      text += `📅 ${dateStr} · ⏱ ${mins} min · ${totalCompletedSets} sets · ⚡ ${totalVol.toLocaleString()} ${splitData.weightUnit}\n\n`;
-
-      splitData.exercises.forEach((ex, exIdx) => {
-        const completedSets = ex.sets.filter(s => s.completed);
-        const countStr = completedSets.length > 0 ? `${completedSets.length} sets` : `${ex.sets.length} sets`;
-        text += `${exIdx + 1}. ${ex.name} (${countStr})\n`;
-        
-        ex.sets.forEach((s, sIdx) => {
-          const checkMark = s.completed ? '✓' : '•';
-          let kindStr = '';
-          if (s.kind === 'warmup') kindStr = ' (Warmup 🔥)';
-          else if (s.kind === 'drop') kindStr = ' (Drop Set 💧)';
-          else if (s.kind === 'failure') kindStr = ' (Failure ⚡)';
-          text += `   ${checkMark} Set ${sIdx + 1}: ${s.reps} reps @ ${s.weight} ${splitData.weightUnit}${kindStr}\n`;
-        });
-        text += `\n`;
-      });
-
-      text += `Tracked with Rep ⚡\n`;
-      return text;
-    }
-
-    async function exportWorkoutOnly() {
-      const text = buildWorkoutPlainText();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: `${splitData.name} Workout`,
-            text: text
-          });
-        } catch (err) {
-          fallbackCopyText(text);
-        }
-      } else {
-        fallbackCopyText(text);
-      }
-    }
-
-    function fallbackCopyText(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Workout Exported & Copied!');
-      }).catch(() => {
-        showToast('Export Ready');
-      });
-    }
-
-    function redirectToBlankPage() {
-      if (window.history.replaceState) {
-        window.history.replaceState(null, null, window.location.pathname);
-      }
-      splitData = null;
-      showBlankLandingPage();
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').innerText = msg;
-      toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2600);
-    }
-
-    initSplit();
-  </script>
+  <script src="workout.js"></script>
 </body>
 </html>
