@@ -859,4 +859,98 @@ document.getElementById('exercisesContainer').addEventListener('change', event =
   }
 });
 
-initSplit();
+// Hosted links and embedded v1 plans share the same import validator. Never
+// render a hosted value as markup or turn a workout summary into a plan.
+async function openHostedLink(kind, code) {
+  const panel = document.createElement('main');
+  panel.className = 'rep-share';
+  document.body.append(panel);
+  const el = (tag, value, parent = panel) => {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  };
+  const openApp = () => {
+    const button = el('a', 'Open in Rep');
+    button.href = 'de.julian.rep://share#' + kind + '=' + code;
+    const download = el('a', 'Get Rep for iPhone ↗');
+    download.href = 'https://testflight.apple.com/join/juxSXXRQ';
+    download.className = 'rep-install';
+  };
+  const label = el('div', 'rep');
+  label.className = 'rep-share-logo';
+  const content = el('section', '');
+  content.setAttribute('aria-live', 'polite');
+  if (kind === 'i') {
+    el('small', 'FRIEND INVITATION', content);
+    el('h1', 'Train together', content);
+    el('p', 'Sign in to Rep to preview this invitation. You choose whether to send a friend request.', content);
+    openApp();
+    return;
+  }
+  content.textContent = 'Opening your workout…';
+  try {
+    const response = await fetch('https://qcpbghcjpzpwnwcdjmgq.supabase.co/functions/v1/rep', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit', cache: 'no-store', redirect: 'error',
+      body: JSON.stringify({ action: 'resolve', args: { kind, code } })
+    });
+    if (!response.ok) throw Error('Unavailable');
+    const raw = await response.text();
+    if (raw.length > 96000) throw Error('Too large');
+    const data = JSON.parse(raw).payload;
+    content.replaceChildren();
+    if (kind === 'p') {
+      if (data.v !== 1 || !Array.isArray(data.e)) throw Error('Unsupported plan');
+      splitData = normalizeSplit(data);
+      document.getElementById('downloadAppBtn').href = 'de.julian.rep://share#p=' + code;
+      panel.remove();
+      renderExercises();
+      startWorkoutClock();
+      return;
+    }
+    const unit = data.unit === 'lb' ? 'lb' : 'kg';
+    el('small', 'COMPLETED WORKOUT', content);
+    el('h1', payloadText(data.title, 'Workout'), content);
+    if (Number.isFinite(data.date)) el('p', new Date(data.date * 1000).toLocaleDateString(), content);
+    if (Number.isFinite(data.duration)) {
+      const stats = el('div', '', content);
+      stats.className = 'rep-share-stats';
+      for (const [title,value] of [
+        ['Duration', Math.floor(data.duration / 60) + ' min'],
+        ['Sets', boundedNumber(data.sets, 0, 10000)],
+        ['Volume', Math.round(boundedNumber(data.volume, 0, 1e12)).toLocaleString() + ' ' + unit]
+      ]) {
+        const metric = el('div', '', stats);
+        el('span', title, metric);
+        el('strong', value, metric);
+      }
+    }
+    if (Array.isArray(data.muscles) && data.muscles.length) {
+      el('h2', 'Muscles trained', content);
+      const groups = el('div', '', content);
+      for (const group of data.muscles.slice(0, 16)) el('span', payloadText(group.name,''), groups).className = 'rep-muscle';
+    }
+    if (Array.isArray(data.highlights) && data.highlights.length) {
+      el('h2', 'Exercise highlights', content);
+      for (const lift of data.highlights.slice(0, 100)) {
+        const row = el('div', '', content);
+        row.className = 'rep-lift';
+        el('span', payloadText(lift.name,''), row);
+        const load = boundedNumber(lift.weight, 0, 100000);
+        el('strong', (load ? load.toLocaleString() + ' ' + unit + ' × ' : '') + boundedNumber(lift.reps,0,10000), row);
+      }
+    }
+    openApp();
+  } catch {
+    content.replaceChildren();
+    el('h1', 'Link unavailable', content);
+    el('p', 'Check your connection or ask for a new link. This one may have expired or been revoked.', content);
+  }
+}
+
+const hosted = /^#([pwi])=([A-Za-z0-9_-]{22})$/.exec(location.hash);
+if (hosted && !location.search) openHostedLink(hosted[1], hosted[2]);
+else if (/^#[pwi]=/.test(location.hash)) showBlankLandingPage();
+else initSplit();
